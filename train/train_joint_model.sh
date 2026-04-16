@@ -32,7 +32,7 @@ srun --label torchrun --nproc_per_node=1 \
     main_egoexo4d_distributed.py \
     --dataset egoexo4d \
     --batch_size 16 \
-    --epochs 100 \
+    --epochs 200 \
     --num_workers 0 \
     --use_keysteps \
     --views all \

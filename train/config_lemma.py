@@ -74,6 +74,7 @@ def parse_args():
     parser.add_argument('--only_same_view_negative', action='store_true', default=False)
     parser.add_argument('--reverse_ranking', action='store_true', default=False)
     parser.add_argument('--randomize_ranking', action='store_true', default=False)
+    parser.add_argument('--exo_exo_distill', action='store_true', default=False)
 
     #data dimensions
     parser.add_argument('--video_feature_dim', default=4096, type=int)
