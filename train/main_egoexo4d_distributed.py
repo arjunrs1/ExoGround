@@ -298,7 +298,8 @@ def evaluate(loader, model, device, epoch, args):
                         'loss_dict': ious.cpu().detach().tolist(),
                         'metadata': {"narration": input_data['metadata']['narrations'], 
                                     "video_id": input_data['metadata']['video_id'],
-                                    "cam_id": input_data['metadata']['exo_camera']}
+                                    "cam_id": input_data['metadata']['exo_camera'],
+                                    "narr_ranks": input_data['metadata']['narr_ranks']}
                     })
 
         if (rank == 0) and (idx % args.print_freq == 0):
@@ -360,8 +361,6 @@ def setup(args):
     # Initialize distributed environment
     #args.distributed = int(os.environ.get('SLURM_JOB_NUM_NODES', "1")) > 1
     args.distributed = torch.distributed.is_available()
-    print(f"distributed available: {args.distributed}")
-    print("YES IT REACHED")
     if args.distributed:
         torch.distributed.init_process_group(backend='nccl')
         args.rank = torch.distributed.get_rank()
@@ -419,7 +418,8 @@ def get_dataset(args):
         same_view_negative=args.same_view_negative,
         use_tf_video_features=args.use_tf_video_features,
         reverse_ranking=args.reverse_ranking,
-        randomize_ranking=args.randomize_ranking)
+        randomize_ranking=args.randomize_ranking,
+        exo_exo_distill=args.exo_exo_distill)
     val_dataset = D(
         split="val",
         duration=args.seq_len,
@@ -439,7 +439,8 @@ def get_dataset(args):
         same_view_negative=args.same_view_negative,
         use_tf_video_features=args.use_tf_video_features,
         reverse_ranking=args.reverse_ranking,
-        randomize_ranking=args.randomize_ranking)
+        randomize_ranking=args.randomize_ranking,
+        exo_exo_distill=args.exo_exo_distill)
 
     if args.views == "all" and args.curriculum_train and args.sorted_curr_train in ['sorted']:
         train_sampler = CurriculumDistributedSampler(train_dataset, num_replicas=args.world_size, rank=args.rank, max_epochs=args.epochs, start_frac=args.start_frac, end_epoch_frac=args.end_epoch_frac)
@@ -483,7 +484,8 @@ def get_test_dataset(args):
         same_view_negative=args.same_view_negative,
         use_tf_video_features=args.use_tf_video_features,
         reverse_ranking=False,
-        randomize_ranking=False)
+        randomize_ranking=False,
+        exo_exo_distill=args.exo_exo_distill)
 
     test_sampler = DistributedSampler(test_dataset, num_replicas=args.world_size, rank=args.rank)
 

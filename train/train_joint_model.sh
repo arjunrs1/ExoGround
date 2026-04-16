@@ -7,7 +7,7 @@
 #SBATCH --nodes=2
 #SBATCH --ntasks=2
 #SBATCH --ntasks-per-node=1
-#SBATCH --time=2:00:00
+#SBATCH --time=48:00:00
 
 if [ -z "$1" ]; then
     echo "Error: No prefix name provided."
@@ -22,7 +22,7 @@ source activate exoground
 srun --label torchrun --nproc_per_node=1 \
     main_egoexo4d_distributed.py \
     --batch_size 16 \
-    --epochs 100 \
+    --epochs 200 \
     --num_workers 0 \
     --use_keysteps \
     --views all \
@@ -31,7 +31,7 @@ srun --label torchrun --nproc_per_node=1 \
     --minimum_four_exo_takes \
     --use_distill_nce_loss \
     --same_view_negative \
-    --reverse_ranking \
+    --curriculum_train \
     --name_prefix $1
 
 # --same_view_negative \

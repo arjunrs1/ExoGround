@@ -35,6 +35,7 @@ class EgoExo4DDataLoader(Dataset):
                 use_tf_video_features=False,
                 reverse_ranking=False,
                 randomize_ranking=False,
+                exo_exo_distill=False,
                 fps=30):
         self.split = split
         self.duration = duration
@@ -59,6 +60,7 @@ class EgoExo4DDataLoader(Dataset):
         self.use_tf_video_features = use_tf_video_features
         self.reverse_ranking = reverse_ranking
         self.randomize_ranking = randomize_ranking
+        self.exo_exo_distill = exo_exo_distill
         self.fps = fps
         self.base_path = '/scratch/projects/CCR24058/EgoExo4D/features/exo_ground_features'
         self.vid_feat_rel_path = "egovlpv2_video_features"
@@ -370,6 +372,9 @@ class EgoExo4DDataLoader(Dataset):
                     else:
                         best_view_rank = 0 if int(curr_view_rank) != 0 else -1
                         # best_view_rank = -1 #NOTE: uncomment this line to switch to Ego-best (and above too)
+                    if self.exo_exo_distill:
+                        best_view_idx = max(0, best_view_rank) #We don't want tu ose the ego view for distillation if this flag is set
+                        assert best_view_idx != -1
                     best_view = "ego" if best_view_rank == -1 else tth_second_rank[str(best_view_rank)]
                 best_view_idx = exo_cams.index(best_view)
                 worst_view_rank = np.array([int(v) for v in list(tth_second_rank.keys())]).max()
@@ -537,11 +542,21 @@ class EgoExo4DDataLoader(Dataset):
             padded_narration_features[:len(narration_features),::] = torch.stack(narration_features)
             narration_padding_mask[:len(narration_features)] = 0
         
+        narr_ranks = []
+        for i, row in enumerate(narration_features):
+            stard_vid_idx = int(starts[i]*self.duration)
+            end_vid_idx = int(ends[i]*self.duration)
+            curr_narr_ranks = per_second_views[stard_vid_idx:end_vid_idx]
+            narr_rank_view_counter = Counter(curr_narr_ranks)
+            final_narr_rank = max(curr_narr_ranks, key=narr_rank_view_counter.get)
+            narr_ranks.append(final_narr_rank)
+
         metadata = {"narrations": narration_texts, 
                     "video_id": video_id, 
                     "exo_camera": exo_cams[0], 
                     "start_sec": start_sec,
-                    "per_second_views": per_second_views}
+                    "per_second_views": per_second_views,
+                    "narr_ranks": narr_ranks}
 
         output_dict = {
             'video_features': video_features.squeeze(1),

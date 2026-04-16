@@ -63,7 +63,7 @@ def parse_args():
     parser.add_argument('--num_max_views', default=4, type=int) #6 for EgoExo4D
     parser.add_argument('--multi_view_egoexo', action='store_true', default=False)
     parser.add_argument('--randomize_narration_order', action='store_true', default=False)
-    parser.add_argument('--final_phase_prop', default=0.3, type=float)
+    parser.add_argument('--final_phase_prop', default=0.5, type=float)
     parser.add_argument('--curriculum_train', action='store_true', default=False)
     parser.add_argument('--sorted_curr_train', default='phased', choices=['phased', 'sorted'], type=str)
     parser.add_argument('--exos', default='all', type=str) #options: 'all', 'best', 'random', 'worst'
