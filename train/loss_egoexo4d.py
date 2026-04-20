@@ -82,6 +82,8 @@ def get_grounding_loss_reg_head(input_data, logits, text_padding_mask, args):
     # Extract ground truth and predictions
     if args.use_center_duration:
         # Calculate starts and ends from centers and durations
+        if args.eval_random_preds:
+            grounding_preds = torch.rand_like(grounding_preds)
         centers_pred = grounding_preds[:, :, 0]
         durations_pred = grounding_preds[:, :, 1]
         centers_gt = input_data['mean'].to(device, non_blocking=True)

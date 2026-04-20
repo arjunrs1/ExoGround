@@ -4,10 +4,10 @@
 #SBATCH --output=/scratch/10323/asomaya1/exoground/outputs/egoexo4d/train/joint_%j.out
 #SBATCH --error=/scratch/10323/asomaya1/exoground/outputs/egoexo4d/train/joint_%j_err.out
 #SBATCH --partition=gh
-#SBATCH --nodes=8
-#SBATCH --ntasks=8
+#SBATCH --nodes=16
+#SBATCH --ntasks=16
 #SBATCH --ntasks-per-node=1
-#SBATCH --time=12:00:00
+#SBATCH --time=4:00:00
 
 if [ -z "$1" ]; then
     echo "Error: No prefix name provided."

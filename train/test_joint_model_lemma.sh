@@ -17,7 +17,8 @@ fi
 
 ### init virtual environment if needed
 module load gcc cuda
-source activate exoground
+module load python3
+source activate egovlpv2
 
 srun --label torchrun --nproc_per_node=1 \
     main_egoexo4d_distributed.py \
@@ -30,7 +31,8 @@ srun --label torchrun --nproc_per_node=1 \
     --exos all \
     --model joint \
     --use_distill_nce_loss \
-    --test /work/10323/asomaya1/vista/code/exo_narration_grounding/ExoGround/train/log/wo_sameview_2025_03_07_00_59_joint_iou_l1_lemma_len64_e6d6_bs16_lr0.0001_view=all_distill=True_pair_ds=False_pair_ds_mode=all_multi_ego=False_narr_rand=False/model/model_best_epoch19.pth.tar \
+    --same_view_negative \
+    --test /work/10323/asomaya1/vista/code/exo_narration_grounding/ExoGround/train/log/wo_sameREAL_2025_03_07_13_34_joint_iou_l1_lemma_len64_e6d6_bs16_lr0.0001_view=all_distill=True_pair_ds=False_pair_ds_mode=all_multi_ego=False_narr_rand=False/model/model_best_epoch37.pth.tar \
     --name_prefix $1
 
 #   --use_distill_nce_loss \

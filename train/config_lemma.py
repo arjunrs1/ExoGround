@@ -59,6 +59,7 @@ def parse_args():
     parser.add_argument('--use_pairwise_distill_nce_loss', action='store_true', default=False)
     parser.add_argument('--pairwise_distill_mode', default='all', choices=['all', 'unmasked'], type=str)
     parser.add_argument('--use_center_duration', action='store_true', default=True)
+    parser.add_argument('--eval_random_preds', action='store_true', default=True)
     parser.add_argument('--views', default='all', choices=['exo', 'ego', 'all', 'multi'], type=str)
     parser.add_argument('--num_max_views', default=2, type=int) #6 for EgoExo4D
     parser.add_argument('--multi_view_egoexo', action='store_true', default=False)

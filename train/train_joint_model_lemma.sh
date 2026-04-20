@@ -3,7 +3,7 @@
 #SBATCH --job-name=jnt_trn_lemma
 #SBATCH --output=/scratch/10323/asomaya1/exoground/outputs/lemma/train/joint_%j.out
 #SBATCH --error=/scratch/10323/asomaya1/exoground/outputs/lemma/train/joint_%j_err.out
-#SBATCH --partition=gh-dev
+#SBATCH --partition=gh
 #SBATCH --nodes=8
 #SBATCH --ntasks=8
 #SBATCH --ntasks-per-node=1
